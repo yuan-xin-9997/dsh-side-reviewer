@@ -1,0 +1,59 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: syntax, manifest and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check index.js
+          node --check client.js
+          node --check lib/turns.js
+          node --check lib/prompt.js
+          node --check lib/session.js
+
+      - name: Validate JSON files
+        run: |
+          node -e "for (const f of ['package.json', 'locale/en.json', 'locale/zh.json']) { JSON.parse(require('node:fs').readFileSync(f, 'utf8')); console.log('ok ' + f) }"
+
+      - name: Validate bundle manifest
+        run: |
+          node -e "
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const fail = (message) => { console.error('manifest: ' + message); process.exit(1) };
+          if (!pkg.dsh || !pkg.dsh.bundle || typeof pkg.dsh.bundle.patch !== 'string') fail('dsh.bundle.patch is required');
+          if (!pkg.dsh.client || pkg.dsh.client.platform !== 'web') fail('dsh.client.platform must be web');
+          if (pkg.dsh.client.immediately !== true) fail('dsh.client.immediately must be true: the guide card has to exist before the panel opens');
+          if (!pkg.exports || !pkg.exports['./client']) fail('the ./client export is required');
+          if (!pkg.exports || !pkg.exports['./icon']) fail('the ./icon export is required');
+          for (const entry of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.md', 'docs/DETAIL.zh.md', 'docs/preview.svg']) {
+            if (!fs.existsSync(entry)) fail('missing ' + entry);
+          }
+          if (!Array.isArray(pkg.files) || !pkg.files.includes('docs')) fail('docs must be packaged: both locales declare meta.detail');
+          for (const document of ['docs/DETAIL.md', 'docs/DETAIL.zh.md']) {
+            const text = fs.readFileSync(document, 'utf8').trim();
+            if (!/^!\[[^\]]+\]\(preview\.svg\)$/.test(text)) fail(document + ' must be exactly one image line');
+          }
+          console.log('manifest: ok');
+          "
+
+      - name: Run unit tests
+        run: node --test test/*.test.js

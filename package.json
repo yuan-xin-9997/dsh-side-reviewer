@@ -1,0 +1,62 @@
+{
+  "name": "dsh-side-reviewer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Side reviewer for DeepSeek Harness: list every message of the current conversation in the right Sidebar, then hand one to an independent reviewer session that runs the same model and reasoning effort with its own fresh context and the same working directory.",
+  "license": "MIT",
+  "author": "Yuan Xin (https://github.com/yuan-xin-9997)",
+  "homepage": "https://github.com/yuan-xin-9997/dsh-side-reviewer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuan-xin-9997/dsh-side-reviewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yuan-xin-9997/dsh-side-reviewer/issues"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "review",
+    "code-review",
+    "sidebar",
+    "subagent"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-subagent"
+      ]
+    }
+  }
+}

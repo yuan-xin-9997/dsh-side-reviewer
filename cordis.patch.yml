@@ -1,0 +1,17 @@
+# Insert the Host half of the side reviewer bundle. The browser half is loaded
+# from this package through `dsh.client`; this row serves the two things a
+# browser cannot do, reading another Session's log and starting the child
+# Sessions that watch and review it.
+#
+# `provider` names the registered subagent backend that starts those children.
+# The shipped profile registers `spawn` (in-process) and `fork`; `spawn` is the
+# one whose children accept later messages, which is what makes the side chat
+# interactive. Override any value in your own profile patch layer, and remember
+# that a matching override replaces this whole `config` map.
+- insert:
+    - id: side-reviewer
+      name: 'dsh-side-reviewer'
+      config:
+        provider: spawn
+        mirror: true
+        maxTurns: 60

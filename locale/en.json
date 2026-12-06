@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Side reviewer",
+    "description": "Adds a Side reviewer card to the right Sidebar's guide. Pick one message of the current conversation there and press Review: an independent child Session inspects what that message produced. The reviewer runs the same model and reasoning effort as the main conversation, shares its working directory, and shares none of its context. A second card-sized action starts an interactive side conversation that receives every main-conversation message as mirrored context. Both conversations are ordinary Sessions rendered by the Sidebar chat tab, so the usual composer, approvals and follow-ups apply. Requires the shipped subagent service and a fresh-context provider such as `spawn`.",
+    "detail": "docs/DETAIL.md"
+  }
+}
