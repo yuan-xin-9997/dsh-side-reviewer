@@ -8,7 +8,7 @@
 
 ---
 
-**许可：** MIT · **版本：** 1.0.0 · **已在以下环境验证：** DSH 0.2.2-rc.5（Desktop，macOS）· **平台：** macOS、Windows、Linux
+**许可：** MIT · **版本：** 1.0.0 · **已在以下环境验证：** DSH 0.4.0-rc.1（macOS，Web profile）· **平台：** macOS、Windows、Linux
 
 ## 目录
 
@@ -47,7 +47,7 @@ DSH 里这些零件其实都有。子会话是真正的会话，有自己的日�
 
 ## 安装
 
-要求：DSH 0.2.x，带 `subagent` 服务和 `spawn` 这类不继承父上下文的子会话后端（标准 Web 配置里都有），Web 或桌面版都行。不需要单独装 Node.js，插件跑在 Harness 里面。
+要求：DSH 0.4.0-rc.1 或之后的 0.4.x 版本，带 `subagent` 服务和 `spawn` 这类不继承父上下文的子会话后端（标准 Web 配置里都有），Web 或桌面版都行。不需要单独装 Node.js，插件跑在 Harness 里面。
 
 1. 克隆仓库：
 
@@ -155,6 +155,7 @@ dsh plugin --profile <配置名> add link:/绝对路径/dsh-side-reviewer
 
 ## 兼容性与限制
 
+- **在 DSH 0.4.0-rc.1 的 macOS Web profile 测试。** 当前支持 DSH 0.4.x（`package.json` 的 `engines.dsh` 声明为 `^0.4.0-rc.1`）。
 - **必须有自带的 subagent 服务。** 子会话来自 `@deepseek-ai/dsh-subagent` 加一个后端。没有它们的配置能列出消息，但起不了审查；卡片会原样显示拒绝原因。
 - **对话标签是自带的那个。** 审查和辅对话走的是 Web bundle 自带的 `subagentchat` 侧栏标签类型。把 `@deepseek-ai/dsh-client-ui-subagent` 拿掉的配置，得到一句说明而不是一个对话。
 - **归属记录只在本进程。** 哪个子会话属于哪个主会话记在 Host 插件内存里，刷新页面还在，重启 Harness 就没了。重启后卡片会开一个新的辅对话，旧的子会话仍能从主对话的子会话菜单里找到。

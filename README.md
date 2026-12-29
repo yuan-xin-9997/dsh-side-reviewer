@@ -8,7 +8,7 @@ A plugin for [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) that adds 
 
 ---
 
-**License:** MIT · **Version:** 1.0.0 · **Tested with:** DSH 0.2.2-rc.5 (Desktop, macOS) · **Platforms:** macOS, Windows, Linux
+**License:** MIT · **Version:** 1.0.0 · **Tested with:** DSH 0.4.0-rc.1 (macOS, Web profile) · **Platforms:** macOS, Windows, Linux
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ The same card also starts a side conversation — an assistant beside the main o
 
 ## Install
 
-Requirements: DSH 0.2.x with the shipped `subagent` service and a fresh-context provider such as `spawn` (both are in the standard web profile), Web or Desktop. No separate Node.js installation is needed — the plugin runs inside the Harness.
+Requirements: DSH 0.4.0-rc.1 or a later 0.4.x release with the shipped `subagent` service and a fresh-context provider such as `spawn` (both are in the standard web profile), Web or Desktop. No separate Node.js installation is needed — the plugin runs inside the Harness.
 
 1. Clone this repository:
 
@@ -155,6 +155,7 @@ The row's config lives in the bundle patch and can be overridden in your own pro
 
 ## Compatibility and limits
 
+- **Tested with DSH 0.4.0-rc.1** on macOS (Web profile). Supports DSH 0.4.x (declared through `engines.dsh` as `^0.4.0-rc.1` in `package.json`).
 - **Shipped subagent service required.** The child Sessions come from `@deepseek-ai/dsh-subagent` plus a provider backend. A composition without them can list messages but cannot start a review; the console shows the refusal verbatim.
 - **The chat tab is the shipped one.** Reviews and the side conversation open through the `subagentchat` Sidebar tab type that ships with the web bundle. A profile that removes `@deepseek-ai/dsh-client-ui-subagent` gets an explanation instead of a conversation.
 - **Process-local bookkeeping.** Which child belongs to which main Session is kept in the Host plugin's memory, so it survives page reloads but not a Harness restart. After a restart the console starts a fresh side conversation; older children stay reachable from the main conversation's subagent catalog.
